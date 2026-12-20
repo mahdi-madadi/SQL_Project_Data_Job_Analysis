@@ -14,3 +14,10 @@ SELECT
     job_posted_date
 FROM
     job_postings_fact
+WHERE 
+    job_title = 'Data Analyst' AND
+    job_location = 'Anywhere'  
+LIMIT 10;
+
+
+
