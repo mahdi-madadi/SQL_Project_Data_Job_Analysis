@@ -1,5 +1,5 @@
 /*
-    Question: What are the skills required for these top-paying roles?
+    Question: What are the skills required for the top-paying data analyst jobs?
 */
 
 WITH top_paying_jobs AS (
@@ -16,6 +16,9 @@ WITH top_paying_jobs AS (
         job_title = 'Data Analyst' AND
         job_location = 'Anywhere' AND
         salary_year_avg IS NOT NULL
+ORDER BY
+        salary_year_avg DESC
+LIMIT 10
 )
 SELECT
     top_paying_jobs.*,
@@ -28,4 +31,4 @@ INNER JOIN
     skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id  
 ORDER BY
     salary_year_avg DESC
-LIMIT 10;
+;
